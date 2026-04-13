@@ -15,7 +15,7 @@ export type TherapistRole =
 export interface Therapist extends BaseEntity {
   firstName: string;
   lastName: string;
-  licenseNumber: string;// PWZ
+  licenseNumber: string; // PWZ
   role: TherapistRole;
   phoneNumber?: string;
   notes?: string;

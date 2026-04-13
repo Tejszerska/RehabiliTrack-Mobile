@@ -1,61 +1,73 @@
 import React from 'react';
-import { View, Text, StyleSheet, TextInput, TouchableOpacity, ScrollView, Alert } from 'react-native';
+import { View, StyleSheet, ScrollView, Alert } from 'react-native';
+import { TextInput, Button, useTheme, Text } from 'react-native-paper';
 
 const AddPatientScreen = () => {
+  const theme = useTheme();
+
   return (
-    <ScrollView style={styles.container}>
-      <Text style={styles.title}>New Patient Card</Text>
-
+    <ScrollView style={[styles.container, { backgroundColor: theme.colors.background }]}>
       <View style={styles.form}>
-        {/* Imię */}
-        <Text style={styles.label}>First Name</Text>
-        <TextInput style={styles.input} placeholder="e.g. Jan" />
+        <Text variant="headlineSmall" style={[styles.title, { color: theme.colors.primary }]}>
+          New Patient
+        </Text>
 
-        {/* Nazwisko */}
-        <Text style={styles.label}>Last Name</Text>
-        <TextInput style={styles.input} placeholder="e.g. Kowalski" />
-
-        {/* PESEL */}
-        <Text style={styles.label}>PESEL</Text>
         <TextInput 
-          style={styles.input} 
+          mode="outlined"
+          label="First Name"
+          placeholder="e.g. John" 
+          style={styles.input}
+        />
+
+        <TextInput 
+          mode="outlined"
+          label="Last Name"
+          placeholder="e.g. Smith" 
+          style={styles.input}
+        />
+
+        <TextInput 
+          mode="outlined"
+          label="PESEL"
           placeholder="11 digits" 
           keyboardType="numeric" 
           maxLength={11} 
+          style={styles.input}
         />
 
-        {/* Numer telefonu */}
-        <Text style={styles.label}>Phone Number (Optional)</Text>
         <TextInput 
-          style={styles.input} 
+          mode="outlined"
+          label="Phone Number (Optional)"
           placeholder="+48 ..." 
           keyboardType="phone-pad" 
+          style={styles.input}
         />
 
-        {/* Notatki */}
-        <Text style={styles.label}>Internal Notes</Text>
         <TextInput 
-          style={[styles.input, styles.textArea]} 
+          mode="outlined"
+          label="Internal Notes"
           placeholder="Medical history, allergies, etc." 
           multiline 
           numberOfLines={4} 
+          style={styles.input}
         />
 
-        {/* Przyciski */}
         <View style={styles.buttonRow}>
-          <TouchableOpacity 
-            style={[styles.button, styles.cancelButton]} 
+          <Button 
+            mode="outlined" 
+            style={styles.button}
             onPress={() => Alert.alert('System', 'Changes discarded')}
           >
-            <Text style={styles.cancelButtonText}>Cancel</Text>
-          </TouchableOpacity>
+            Cancel
+          </Button>
 
-          <TouchableOpacity 
-            style={[styles.button, styles.saveButton]} 
+          <Button 
+            mode="contained" 
+            style={styles.button}
             onPress={() => Alert.alert('System', 'Data saved (Mock)')}
           >
-            <Text style={styles.saveButtonText}>Save Patient</Text>
-          </TouchableOpacity>
+            Save Patient
+          </Button>
         </View>
       </View>
     </ScrollView>
@@ -65,37 +77,16 @@ const AddPatientScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F7FA',
   },
   title: {
-    fontSize: 26,
     fontWeight: 'bold',
-    color: '#1A1C1E',
-    padding: 20,
-    paddingBottom: 10,
+    marginBottom: 20,
   },
   form: {
     padding: 20,
   },
-  label: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#666',
-    marginBottom: 8,
-  },
   input: {
-    backgroundColor: '#FFF',
-    borderWidth: 1,
-    borderColor: '#E0E0E0',
-    borderRadius: 10,
-    padding: 12,
-    fontSize: 16,
-    marginBottom: 20,
-    color: '#333',
-  },
-  textArea: {
-    height: 100,
-    textAlignVertical: 'top', 
+    marginBottom: 15,
   },
   buttonRow: {
     flexDirection: 'row',
@@ -105,27 +96,7 @@ const styles = StyleSheet.create({
   },
   button: {
     flex: 0.48,
-    padding: 15,
-    borderRadius: 12,
-    alignItems: 'center',
-  },
-  saveButton: {
-    backgroundColor: '#007AFF',
-  },
-  cancelButton: {
-    backgroundColor: '#FFF',
-    borderWidth: 1,
-    borderColor: '#D1D1D1',
-  },
-  saveButtonText: {
-    color: '#FFF',
-    fontWeight: 'bold',
-    fontSize: 16,
-  },
-  cancelButtonText: {
-    color: '#666',
-    fontWeight: '600',
-    fontSize: 16,
+    paddingVertical: 5,
   },
 });
 

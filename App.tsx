@@ -1,26 +1,42 @@
 import React from 'react';
-import { StatusBar, StyleSheet } from 'react-native';
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-// 1. Importujemy konkretnie ten ekran
-import AddPatientScreen from './src/screens/AddPatientScreen'; 
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { PaperProvider, MD3LightTheme as DefaultTheme } from 'react-native-paper'; 
+import MainContainer from './src/components/MainContainer'; 
 
-function App(): React.JSX.Element {
-  return (
-    <SafeAreaProvider>
-      {/* 2. SafeAreaView fizycznie "odpycha" formularz od notcha */}
-      <SafeAreaView style={styles.container}>
-        <StatusBar barStyle="dark-content" backgroundColor="#F5F7FA" />
-        <AddPatientScreen />
-      </SafeAreaView>
-    </SafeAreaProvider>
-  );
-}
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F5F7FA', // Spójne tło z formularzem
+const theme = {
+  ...DefaultTheme,
+  colors: {
+    ...DefaultTheme.colors, 
+    //SŁOWNIK KOLORÓW
+    primary: '#104112',
+    onPrimary: '#FFFFFF',    
+    secondary: '#8eb67f', 
+    background: '#FDFBF7',
+    surface: '#FFF9F0',
+    error: '#B00020',
   },
-});
+};
+const Stack = createNativeStackNavigator();
+
+const App = () => {
+  return (
+    // PaperProvider musi otaczać wszystko, żeby aplikacja widziała kolory i style z Paper
+    <PaperProvider theme={theme}>
+      <NavigationContainer>
+        {/* Włączamy headerShown: false, żeby nie mieć brzydkiego paska na samej górze */}
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
+          
+          {/* To jest teraz serce Twojej aplikacji */}
+          <Stack.Screen name="Main" component={MainContainer} />
+          
+          {/* W przyszłości dodasz tutaj np. <Stack.Screen name="Details" component={DetailsScreen} /> */}
+
+        </Stack.Navigator>
+      </NavigationContainer>
+    </PaperProvider>
+  );
+};
 
 export default App;
