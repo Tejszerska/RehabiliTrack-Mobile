@@ -1,39 +1,28 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { View, StyleSheet } from 'react-native';
+import { Text, Button } from 'react-native-paper';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../navigation/types';
-import { Button } from 'react-native-paper';
-type Props = NativeStackScreenProps<RootStackParamList, 'Home'>;
 
-const HomeScreen: React.FC<Props> = ({ navigation }) => {
-  const goToPatients = (): void => {
-    navigation.navigate('PatientList'); 
-  };
+type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
+
+const HomeScreen = () => {
+  const navigation = useNavigation<NavigationProp>();
+
+  // nie dodawać przycisków do ekranów należących do bottom nav !!!!
   const goToAddPatient = (): void => {
-    navigation.navigate('AddPatient'); 
+    navigation.navigate('AddPatient');
   };
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Ekran Główny</Text>
-      <Text style={styles.subtitle}>Witaj w aplikacji!</Text>
-
-      <Button 
-        mode="contained" 
-        icon="account-group" 
-        onPress={goToPatients}
-        style={styles.paperButton}
-      >Patient List
+      <Text variant="headlineMedium">Dashboard</Text>
+      
+      <Button mode="contained" onPress={goToAddPatient} style={{ marginTop: 20 }}>
+        Go to Add Patient
       </Button>
-
-      <Button 
-        mode="contained" 
-        icon="plus" 
-        onPress={goToAddPatient}
-        style={styles.paperButton}
-      >New Patient
-      </Button>
-      </View>
+    </View>
   );
 };
 
@@ -42,24 +31,8 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 20,
-    backgroundColor: '#f5f5f5',
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 10,
-    color: '#333',
-  },
-  subtitle: {
-    fontSize: 16,
-    color: '#666',
-    marginBottom: 20,
-  },
-  paperButton: {
-  marginVertical: 10,
-  borderRadius: 8,
-}
+    backgroundColor: '#FDFBF7',
+  }
 });
 
 export default HomeScreen;

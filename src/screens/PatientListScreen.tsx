@@ -3,21 +3,28 @@ import { View, FlatList, StyleSheet } from 'react-native';
 import { Patient } from '../types/models';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../navigation/types';
-// 1. Zmienione importy - wyciągamy ciężkie działa z Paper
 import { TextInput, Button, Text, FAB, Surface, List, useTheme } from 'react-native-paper';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 const MOCK_PATIENTS: Patient[] = [
-  { id: '1', firstName: 'Jan', lastName: 'Kowalski', pesel: '85010112345', phoneNumber: '500 600 700', createdAt: '', updatedAt: '', isActive: true },
-  { id: '2', firstName: 'Anna', lastName: 'Nowak', pesel: '92020254321', createdAt: '', updatedAt: '', isActive: true },
-  { id: '3', firstName: 'Marek', lastName: 'Zieliński', pesel: '70101099887', phoneNumber: '111 222 333', createdAt: '', updatedAt: '', isActive: true },
+  { id: 1, firstName: 'Jan', lastName: 'Kowalski', pesel: '85010112345', phoneNumber: '500 600 700', createdAt: '', updatedAt: '', isActive: true },
+  { id: 2, firstName: 'Anna', lastName: 'Nowak', pesel: '92020254321', createdAt: '', updatedAt: '', isActive: true },
+  { id: 3, firstName: 'Marek', lastName: 'Zieliński', pesel: '70101099887', phoneNumber: '111 222 333', createdAt: '', updatedAt: '', isActive: true },
 ];
-
+type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 type Props = NativeStackScreenProps<RootStackParamList, 'PatientList'>;
 
-const PatientListScreen: React.FC<Props> = ({ navigation }) => {
-  // 2. Podpinamy Twój zielono-kremowy słownik!
+const PatientListScreen = () => {
+  const navigation = useNavigation<NavigationProp>();
   const theme = useTheme();
-  
+
+  const goToPatientDetails = (id:number): void => {
+    navigation.navigate('PatientDetails', {
+      patientId: id
+    }); 
+  };
+
   const [searchQuery, setSearchQuery] = useState('');
   const [displayPatients, setDisplayPatients] = useState<Patient[]>(MOCK_PATIENTS);
 
@@ -34,7 +41,6 @@ const PatientListScreen: React.FC<Props> = ({ navigation }) => {
     setDisplayPatients(MOCK_PATIENTS);
   };
 
-  // 3. Nowy wygląd karty pacjenta (Surface + List.Item)
   const renderPatientItem = ({ item }: { item: Patient }) => (
     <Surface style={[styles.card, { backgroundColor: theme.colors.surface }]} elevation={1}>
       <List.Item
@@ -43,17 +49,15 @@ const PatientListScreen: React.FC<Props> = ({ navigation }) => {
         titleStyle={styles.name}
         descriptionStyle={styles.details}
         right={props => <List.Icon {...props} icon="chevron-right" color={theme.colors.primary} />}
-        onPress={() => {/* W przyszłości np. navigation.navigate('PatientDetails') */}}
+        onPress={() => {goToPatientDetails(item.id)}} 
       />
     </Surface>
   );
 
   return (
-    // Używamy tła z motywu
     <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
       <View style={styles.searchSection}>
         
-        {/* 4. TextInput z Paper z wbudowaną ikonką lupki */}
         <TextInput
           mode="outlined"
           label="Enter name or surname..."
@@ -64,7 +68,6 @@ const PatientListScreen: React.FC<Props> = ({ navigation }) => {
         />
         
         <View style={styles.buttonRow}>
-          {/* Przyciski automatycznie łapią kolory ze słownika */}
           <Button 
             mode="contained" 
             onPress={handleSearch} 
@@ -88,12 +91,12 @@ const PatientListScreen: React.FC<Props> = ({ navigation }) => {
       <FlatList
         data={displayPatients}
         renderItem={renderPatientItem}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(item) => item.id.toString()}
         contentContainerStyle={styles.listContent}
         ListEmptyComponent={<Text style={styles.emptyText}>No patients found.</Text>}
       />
 
-      {/* FAB teraz reaguje na kolory z motywu */}
+      {/* button + */}
       <FAB
         icon="plus"
         style={[styles.fab, { backgroundColor: theme.colors.primary }]}
@@ -104,7 +107,6 @@ const PatientListScreen: React.FC<Props> = ({ navigation }) => {
   );
 };
 
-// 5. Totalne czyszczenie stylów z hardkodowanych kolorów
 const styles = StyleSheet.create({
   container: { 
     flex: 1 
@@ -131,7 +133,6 @@ const styles = StyleSheet.create({
   card: {
     borderRadius: 12,
     marginBottom: 12,
-    overflow: 'hidden', // Żeby zaokrąglenia ładnie działały z List.Item
   },
   name: { 
     fontSize: 18, 
@@ -151,7 +152,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     right: 20,
     bottom: 30,
-    borderRadius: 30, // Dla pewności, żeby był idealnie okrągły
+    borderRadius: 30
   }
 });
 

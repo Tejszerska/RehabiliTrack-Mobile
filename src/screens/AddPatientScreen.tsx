@@ -1,17 +1,41 @@
 import React from 'react';
-import { View, StyleSheet, ScrollView, Alert } from 'react-native';
-import { TextInput, Button, useTheme, Text } from 'react-native-paper';
+import { View, StyleSheet, ScrollView, Alert, Platform } from 'react-native';
+import { TextInput, Button, useTheme, Text, Surface, IconButton } from 'react-native-paper';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { RootStackParamList } from '../navigation/types';
+
+type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
 const AddPatientScreen = () => {
   const theme = useTheme();
+  const navigation = useNavigation<NavigationProp>();
+
+  const handleSave = () => {
+    Alert.alert('System', 'Data saved (Mock)', [
+      { text: 'OK', onPress: () => navigation.goBack() }
+    ]);
+  };
 
   return (
-    <ScrollView style={[styles.container, { backgroundColor: theme.colors.background }]}>
-      <View style={styles.form}>
-        <Text variant="headlineSmall" style={[styles.title, { color: theme.colors.primary }]}>
+    <ScrollView style={[styles.container, { backgroundColor: theme.colors.background }]} bounces={false}>
+      
+      {/* back arrow instead of default header */}
+      <Surface style={[styles.header, { backgroundColor: theme.colors.primary }]} elevation={2}>
+        <IconButton
+          icon="arrow-left"
+          iconColor={theme.colors.onPrimary}
+          size={28}
+          style={styles.backButton}
+          onPress={() => navigation.goBack()}
+        />
+        <Text variant="headlineMedium" style={styles.headerTitle}>
           New Patient
         </Text>
+      </Surface>
 
+      {/* form */}
+      <View style={styles.form}>
         <TextInput 
           mode="outlined"
           label="First Name"
@@ -56,7 +80,7 @@ const AddPatientScreen = () => {
           <Button 
             mode="outlined" 
             style={styles.button}
-            onPress={() => Alert.alert('System', 'Changes discarded')}
+            onPress={() => navigation.goBack()}
           >
             Cancel
           </Button>
@@ -64,7 +88,7 @@ const AddPatientScreen = () => {
           <Button 
             mode="contained" 
             style={styles.button}
-            onPress={() => Alert.alert('System', 'Data saved (Mock)')}
+            onPress={handleSave}
           >
             Save Patient
           </Button>
@@ -78,9 +102,22 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  title: {
+  header: {
+    paddingTop: 40, 
+    paddingBottom: 25,
+    alignItems: 'center',
+    position: 'relative',
+  },
+  backButton: {
+    position: 'absolute',
+    top: 40, 
+    left: 10,
+    zIndex: 10,
+  },
+  headerTitle: {
+    color: '#FFFFFF',
     fontWeight: 'bold',
-    marginBottom: 20,
+    marginTop: 10,
   },
   form: {
     padding: 20,

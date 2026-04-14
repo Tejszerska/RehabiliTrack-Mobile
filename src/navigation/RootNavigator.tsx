@@ -1,58 +1,41 @@
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
-import {
-  createNativeStackNavigator,
-  NativeStackScreenProps,
-} from '@react-navigation/native-stack';
-
-import HomeScreen from '../screens/HomeScreen';
-import DetailsScreen from '../screens/DetailsScreen';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { RootStackParamList } from './types';
-import PatientListScreen from '../screens/PatientListScreen';
+import MainContainer from '../screens/MainContainer'; 
 import AddPatientScreen from '../screens/AddPatientScreen';
+import PatientDetailsScreen from '../screens/PatientDetailsScreen';
 
-// Tworzenie Stack Navigator
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 function RootNavigator(): React.JSX.Element {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Home"
-        screenOptions={{
-          headerStyle: { backgroundColor: '#007AFF' },
-          headerTintColor: '#fff',
-          headerTitleStyle: { fontWeight: 'bold' },
-        }}
+        initialRouteName="Main"
       >
-        {/* Screen Home */}
+        {/* Apps base: bottom nav and 'inside' screens */}
         <Stack.Screen 
-          name="Home" 
-          component={HomeScreen}
-          options={{ title: 'Strona Główna' }}
+          name="Main" 
+          component={MainContainer}
+          options={{ headerShown: false }} 
         />
 
-        {/* Screen Details */}
+        {/* overlay screens ('datails of x' & 'add x') */}
         <Stack.Screen 
-          name="Details" 
-          component={DetailsScreen}
-          options={{ title: 'Szczegóły' }}
+          name="PatientDetails" 
+          component={PatientDetailsScreen}
+          options={{ title: 'Patient\'s details' , headerShown: false }
+          
+        }
         />
 
-        {/* Screen Patients List */}
-        <Stack.Screen 
-          name="PatientList" 
-          component={PatientListScreen}
-          options={{ title: 'Patients' }}
-        />
-
-        {/* Screen Patients List */}
         <Stack.Screen 
           name="AddPatient" 
           component={AddPatientScreen}
-          options={{ title: 'New Patient Card' }}
+          options={{ title: 'Add new patient', headerShown: false }}
         />
-
+        
       </Stack.Navigator>
     </NavigationContainer>
   );
